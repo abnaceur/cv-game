@@ -1,4 +1,20 @@
-# Abdeljalil Naceur — A Career Worth Exploring
+# CV Game · Abdeljalil Naceur
+
+My career as a side-scrolling platform game with five worlds and four languages.
+
+<p align="center">
+  <img src="docs/portfolio/cv-game.webp" width="552" alt="A cream handheld console showing a tiny platformer, with three gold coins in the air.">
+</p>
+
+Walk through my career, jump between platforms or use the world selector to go directly to a section. Each of the five levels pairs a landscape with a different part of my résumé.
+
+The recording visits the profile hills, the experience level, the skills platforms and the education world. The game also includes a contact area and supports English, French, Arabic and Chinese.
+
+`React` · `Vite` · `Canvas 2D` · `Pixel art`
+
+[Watch the demo · 0:23](docs/portfolio/cv-game.mp4) · [Controls](#play) · [English captions](docs/portfolio/cv-game.vtt)
+
+## Project notes
 
 A fullscreen Mario-inspired interactive CV, built with React, Vite, and a lightweight Canvas 2D platformer. Abdeljalil’s existing custom character uses idle, walking, and jumping assets. Explore five distinct pixel-art scenes: green hills (Profile), code caverns (Experience), sky platforms (Skills), desert ruins (Education), and a castle (Contact). Each has its own terrain, background, blocks, and enemy patrols. The original CV data in `src/data/resume.js` remains the source of truth.
 
