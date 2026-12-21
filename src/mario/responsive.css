@@ -1,0 +1,367 @@
+/* Text direction applies to reading; game movement and key positions stay physical. */
+.immersive-game .touch-pad,
+.immersive-game .keyboard-hints,
+.immersive-game .avatar-portrait,
+.game-cv-language,
+.welcome-controls,
+.welcome-brand-mark {
+  direction: ltr;
+}
+.immersive-game[dir="rtl"]
+  :is(
+    h1,
+    h2,
+    h3,
+    p,
+    .eyebrow,
+    .sky-chapter-label,
+    .leaf-kicker,
+    .leaf-pagination
+  ),
+.universe-welcome[dir="rtl"]
+  :is(h1, h2, p, .welcome-eyebrow, .welcome-ready, .welcome-map-label) {
+  letter-spacing: normal;
+}
+.immersive-game[dir="rtl"] :is(.cv-cloud h1, .leaf-copy h2) {
+  line-height: 1.45;
+}
+.immersive-game
+  :is(
+    .sky-story-layout,
+    .cv-cloud,
+    .leaf-branch,
+    .chapter-dock > button,
+    .chapter-dock > button > span
+  ) {
+  min-width: 0;
+}
+.immersive-game
+  :is(.cv-cloud, .leaf-copy, .chapter-arrival, .final-celebration) {
+  overflow-wrap: anywhere;
+}
+.immersive-game .sky-chapter-label {
+  gap: 8px;
+  align-items: center;
+}
+.immersive-game .sky-chapter-label > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.immersive-game .sky-chapter-label::after {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+.immersive-game .sky-story-navigation {
+  flex-wrap: wrap;
+}
+.immersive-game .sky-story-navigation > button {
+  max-width: 100%;
+  line-height: 1.4;
+}
+.immersive-game .chapter-dock {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.immersive-game .chapter-dock strong {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.immersive-game .chapter-arrival {
+  max-height: calc(100dvh - 200px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.immersive-game .chapter-arrival .primary-button {
+  white-space: normal;
+}
+.immersive-game .scene-passage {
+  text-align: center;
+  padding-inline: 24px;
+}
+.immersive-game .scene-passage :is(h2, p) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.immersive-game .pipe-prompt {
+  max-width: calc(100% - 32px);
+  white-space: normal;
+}
+.cv-dialog {
+  max-width: calc(100vw - 24px);
+  overscroll-behavior: contain;
+}
+.cv-dialog .cv-toolbar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cv-dialog .cv-toolbar > div {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.cv-dialog .cv-toolbar :is(button, select) {
+  min-height: 44px;
+  font-size: 13px;
+}
+.cv-dialog .cv-toolbar > span {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+.cv-dialog .cv-document {
+  overflow-wrap: anywhere;
+}
+.cv-dialog :is(.cv-job > div, .cv-skills > article) {
+  min-width: 0;
+}
+.cv-dialog .cv-job {
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+}
+.cv-dialog :is(.cv-document nav, .contact-links) {
+  flex-wrap: wrap;
+}
+.cv-dialog .cv-document nav {
+  gap: 12px 20px;
+}
+.cv-dialog :is(.cv-document p, .cv-document li, .cv-job strong) {
+  font-size: 15px;
+}
+.cv-dialog .cv-job time {
+  font-size: 13px;
+  white-space: normal;
+}
+.cv-dialog .cv-job ul {
+  padding-inline-start: 22px;
+  padding-inline-end: 0;
+}
+.cv-dialog[dir="rtl"] :is(h1, h2, h3, .eyebrow) {
+  letter-spacing: normal;
+}
+.cv-dialog[dir="rtl"] h1 {
+  line-height: 1.35;
+}
+.universe-welcome :is(.welcome-copy, .welcome-map li) {
+  min-width: 0;
+}
+.universe-welcome .welcome-map li {
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.universe-welcome .welcome-start {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .immersive-game .adventure-hud {
+    flex-wrap: wrap;
+  }
+  .immersive-game .hud-actions {
+    margin-inline-start: auto;
+  }
+  .immersive-game .chapter-dock > button {
+    padding-inline: 5px;
+  }
+  .immersive-game .sky-story-navigation > button {
+    flex: 1 1 80px;
+  }
+  .immersive-game .sky-story-navigation > .vault-directions {
+    flex: 1 1 140px;
+  }
+  .immersive-game .touch-pad button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 400px) {
+  .immersive-game .player-identity {
+    width: 93px;
+    max-width: 93px;
+    padding: 5px;
+    gap: 5px;
+  }
+  .immersive-game .player-identity strong {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+  .immersive-game .player-identity .avatar-portrait {
+    width: 25px;
+    flex-shrink: 0;
+  }
+  .immersive-game .hud-actions .hud-resume {
+    font-size: 10px;
+    padding-inline: 5px;
+    max-width: 60px;
+    white-space: normal;
+  }
+  .immersive-game .hud-actions > button {
+    flex-shrink: 0;
+  }
+  .immersive-game .hud-actions {
+    gap: 3px;
+  }
+  .immersive-game .chapter-dock {
+    gap: 4px;
+    inset-inline: 10px;
+  }
+  .immersive-game .chapter-dock strong {
+    font-size: 11px;
+  }
+}
+@media (max-width: 330px) {
+  .immersive-game .adventure-hud {
+    inset-inline: 10px;
+    gap: 5px;
+  }
+  .immersive-game .player-identity {
+    width: 42px;
+    max-width: 42px;
+  }
+  .immersive-game .player-identity > span:last-child {
+    display: none;
+  }
+  .immersive-game .player-identity .avatar-portrait {
+    width: 30px;
+  }
+  .immersive-game .chapter-dock strong {
+    font-size: 10px;
+  }
+  .immersive-game .chapter-dock > button {
+    min-height: 72px;
+  }
+}
+@media (max-width: 600px) {
+  .cv-dialog {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 24px);
+  }
+  .cv-dialog .cv-toolbar {
+    padding: 10px 12px;
+  }
+  .cv-dialog .cv-toolbar > span {
+    display: none;
+  }
+  .cv-dialog .cv-toolbar > div {
+    justify-content: space-between;
+    width: 100%;
+    gap: 6px;
+  }
+  .cv-dialog .cv-toolbar select {
+    min-width: 0;
+    max-width: 120px;
+  }
+  .cv-dialog .cv-document {
+    padding: 18px 16px 32px;
+  }
+  .cv-dialog .cv-document h1 {
+    font-size: clamp(27px, 7vw, 40px);
+  }
+  .cv-dialog .cv-job {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cv-dialog .cv-skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 740px) and (max-width: 649px) {
+  .immersive-game .story-sky .sky-chapter-label {
+    color: #315238 !important;
+  }
+}
+@media (max-height: 560px) and (min-width: 500px) {
+  .immersive-game .adventure-hud {
+    flex-wrap: nowrap;
+  }
+  .immersive-game .adventure-score {
+    font-size: 10px;
+    padding: 6px;
+  }
+  .immersive-game .story-sky .sky-chapter-label {
+    color: #315238 !important;
+  }
+  .immersive-game .chapter-arrival {
+    max-height: calc(100dvh - 140px);
+  }
+  .immersive-game .chapter-dock > button {
+    min-height: 48px;
+  }
+  .immersive-game .chapter-dock strong {
+    font-size: 11px;
+  }
+  .immersive-game .touch-pad button {
+    min-height: 40px;
+  }
+}
+@media (max-height: 560px) and (min-width: 500px) and (max-width: 700px) {
+  .immersive-game .adventure-score {
+    display: none;
+  }
+  .immersive-game .player-identity {
+    max-width: 160px;
+  }
+  .immersive-game .exploration-options button {
+    font-size: 12px;
+  }
+}
+/* Keep the action controls in one physical order in every locale. */
+.immersive-game .exploration-controls {
+  direction: ltr;
+}
+.immersive-game[dir="rtl"] .exploration-options {
+  direction: rtl;
+}
+@media (max-width: 800px) and (min-height: 561px) {
+  .immersive-game .live-cv.story-sky {
+    max-height: calc(100dvh - 440px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding-bottom: 12px;
+  }
+}
+.immersive-game:lang(zh) .leaf-copy {
+  line-break: anywhere;
+}
+/* Override legacy panel typography so translated CV content remains readable. */
+.immersive-game .story-sky .leaf-copy :is(p, a) {
+  font-size: calc(clamp(17px, 1.5vw, 21px) * var(--story-scale));
+  line-height: 1.5;
+}
+.immersive-game .story-sky .cv-cloud > p {
+  font-size: calc(clamp(16px, 1.3vw, 18px) * var(--story-scale));
+  line-height: 1.5;
+}
+.immersive-game .story-sky .leaf-copy {
+  padding-inline-end: 8px;
+}
+@media (max-height: 560px) and (min-width: 500px) {
+  .immersive-game .story-sky .leaf-copy :is(p, a) {
+    font-size: calc(16px * var(--story-scale));
+  }
+}
+.immersive-game .story-sky .fact-source {
+  display: block;
+  margin-block-start: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #526b40;
+}
+.cv-ai-focus {
+  margin-block: 24px;
+  padding: 20px;
+  border: 1px solid #b8ca9d;
+  border-radius: 12px;
+  background: #eef3df;
+}
+.cv-dialog .cv-ai-focus .ai-focus-subtitle {
+  font-weight: 600;
+  color: #315b42;
+}
+.cv-ai-focus ul {
+  padding-inline-start: 22px;
+}
+.cv-dialog .cv-skills .skill-context {
+  margin-block-start: 12px;
+  font-size: 13px;
+  color: #526b40;
+}
+@media (max-width: 400px) {
+  .cv-ai-focus {
+    padding: 14px;
+  }
+}

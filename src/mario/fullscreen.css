@@ -1,0 +1,1507 @@
+html:has(.immersive-game),
+body:has(.immersive-game) {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  overscroll-behavior: none;
+}
+.immersive-game {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #c7eadf;
+  color: #244936;
+}
+.fullscreen-world {
+  position: absolute;
+  inset: 0;
+  outline-offset: -4px !important;
+}
+.fullscreen-world .world-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  image-rendering: auto;
+}
+.adventure-hud {
+  position: absolute;
+  z-index: 4;
+  top: max(24px, env(safe-area-inset-top));
+  left: 32px;
+  right: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: none;
+}
+.adventure-hud button {
+  pointer-events: auto;
+}
+.player-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fffef0ee;
+  border: 1px solid #fff8;
+  border-radius: 12px;
+  padding: 7px 17px 7px 7px;
+  box-shadow: 0 4px 20px #2449360a;
+  text-align: left;
+}
+.avatar-portrait {
+  display: block;
+  width: 43px;
+  height: 45px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #d8e5c6;
+}
+.avatar-portrait img {
+  display: block;
+  width: 70px;
+  max-width: none;
+  margin-left: -14px;
+  margin-top: 2px;
+}
+.player-identity strong {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 15px;
+}
+.player-identity small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  color: #7a8773;
+}
+.adventure-score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    11px "Space Grotesk",
+    sans-serif;
+  letter-spacing: 1px;
+  background: #fffef0d9;
+  padding: 13px 20px;
+  border: 1px solid #fff8;
+  border-radius: 9px;
+}
+.score-separator {
+  width: 1px;
+  height: 14px;
+  background: #b8c9ac;
+  margin: 0 9px;
+}
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.hud-actions > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 41px;
+  height: 41px;
+  border: 1px solid #fff8;
+  border-radius: 8px;
+  background: #fffef0e6;
+  font-size: 21px;
+}
+.hud-actions .hud-resume {
+  width: auto;
+  padding: 0 15px;
+  margin-right: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.hud-actions [aria-pressed="true"] {
+  background: #315c42;
+  color: #fff9df;
+}
+.live-cv {
+  position: absolute;
+  z-index: 3;
+  top: 112px;
+  left: 40px;
+  width: 430px;
+  max-width: calc(100vw - 80px);
+  border: 1px solid #fcfff4bd;
+  border-radius: 15px;
+  background: #fbfff4ed;
+  box-shadow: 0 15px 50px #29563914;
+  overflow: hidden;
+  backdrop-filter: blur(14px);
+}
+.live-cv-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #d9e4cd;
+  font:
+    600 9px "Space Grotesk",
+    sans-serif;
+  letter-spacing: 1px;
+  background: #eef5e5b3;
+}
+.live-label {
+  margin-left: auto;
+  color: #658457;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+}
+.live-cv-body {
+  padding: 22px 24px;
+  max-height: min(400px, calc(100dvh - 385px));
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a0b695 transparent;
+  overscroll-behavior: contain;
+  animation: entryReveal 0.25s ease-out;
+}
+.entry-meta {
+  margin: 0 0 13px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #698160;
+}
+.live-cv h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -1.2px;
+  line-height: 1.13;
+  margin: 0 0 11px;
+}
+.live-cv h2 {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 15px;
+  font-weight: 600;
+  color: #4f7754;
+}
+.entry-description {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 17px;
+  color: #4b6350;
+}
+.live-cv ul {
+  padding: 0;
+  list-style: none;
+  margin: 17px 0 0;
+}
+.live-cv li {
+  position: relative;
+  padding: 0 0 0 15px;
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 9px 0;
+}
+.live-cv li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  background: #8ca95f;
+}
+.entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 15px;
+}
+.entry-tags span {
+  font-size: 10px;
+  line-height: 1.5;
+  padding: 6px 9px;
+  border: 1px solid #d6e1c9;
+  background: #eef4e5;
+  border-radius: 5px;
+}
+.entry-note {
+  font-size: 10px;
+  line-height: 1.6;
+  color: #73836b;
+  margin: 16px 0 0;
+}
+.live-cv dl {
+  margin: 16px 0 0;
+  display: grid;
+  gap: 13px;
+}
+.live-cv dt {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.live-cv dd {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #718568;
+}
+.entry-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  border-top: 1px solid #d9e4cd;
+  background: #f5f8ed;
+}
+.entry-navigation button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  border-radius: 5px;
+  border: 1px solid #cfdbc3;
+  background: #fffef4;
+  font-size: 16px;
+}
+.entry-navigation button:disabled {
+  opacity: 0.3;
+}
+.entry-navigation .read-pause {
+  width: auto;
+  padding: 0 13px;
+  background: none;
+  border: 0;
+  font-size: 11px;
+}
+.entry-links {
+  display: grid;
+  gap: 9px;
+  margin-top: 20px;
+}
+.entry-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #ceddbf;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.entry-links a:first-child {
+  background: #2c5a3e;
+  color: #fffbe7;
+}
+.world-objective {
+  position: absolute;
+  top: 140px;
+  right: 65px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #396746;
+  pointer-events: none;
+}
+.world-objective > .pixel-icon {
+  width: 42px;
+  height: 42px;
+}
+.world-objective span {
+  font:
+    10px "Space Grotesk",
+    sans-serif;
+  letter-spacing: 2px;
+}
+.world-objective h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: -0.6px;
+  margin: 7px 0;
+}
+.world-objective p {
+  font-size: 11px;
+  color: #648466;
+  margin: 0;
+}
+.start-adventure {
+  position: absolute;
+  right: 90px;
+  top: 260px;
+  display: grid;
+  justify-items: start;
+  gap: 11px;
+}
+.start-adventure .primary-button {
+  min-height: 48px;
+}
+.start-adventure > span {
+  font-size: 10px;
+  color: #587858;
+}
+.world-finish {
+  position: absolute;
+  z-index: 5;
+  right: 65px;
+  top: 240px;
+  width: 330px;
+  max-width: calc(100vw - 32px);
+  padding: 24px;
+  border: 1px solid #fcfff4;
+  border-radius: 15px;
+  background: #fbfff4f2;
+  box-shadow: 0 15px 50px #29563922;
+}
+.world-finish > .pixel-icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 16px;
+}
+.world-finish h2 {
+  font:
+    600 25px "Space Grotesk",
+    sans-serif;
+  letter-spacing: -0.6px;
+  margin: 12px 0;
+}
+.world-finish p {
+  font-size: 12px;
+  color: #6c8066;
+  line-height: 1.6;
+}
+.world-finish > .primary-button {
+  margin-top: 8px;
+}
+.world-finish > a {
+  display: block;
+  margin-top: 15px;
+  font-size: 12px;
+  text-decoration: underline;
+}
+.exploration-controls {
+  position: absolute;
+  z-index: 4;
+  left: 40px;
+  right: 40px;
+  bottom: 110px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  pointer-events: none;
+}
+.exploration-controls button {
+  pointer-events: auto;
+}
+.exploration-controls .keyboard-hints {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fff8e8eb;
+  color: #5d6d4e;
+  border: 1px solid #fff7;
+  gap: 17px;
+}
+.exploration-controls kbd {
+  background: #f1f0d9;
+  border-color: #c8ccae;
+}
+.exploration-options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.exploration-options button {
+  background: #fff8e8ed;
+  border: 1px solid #fff7;
+  border-radius: 7px;
+  min-width: 37px;
+  height: 37px;
+  padding: 0 11px;
+  font-size: 14px;
+}
+.exploration-options button:first-child {
+  font-size: 11px;
+}
+.exploration-options [aria-pressed="true"] {
+  background: #315c42;
+  color: #fff9df;
+}
+.touch-pad {
+  display: none;
+}
+.chapter-dock {
+  position: absolute;
+  z-index: 4;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 40px;
+  right: 40px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 9px;
+}
+.chapter-dock > button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 17px;
+  min-height: 65px;
+  background: #fff9e8eb;
+  border: 1px solid #fff6;
+  border-radius: 9px;
+  overflow: hidden;
+  text-align: left;
+}
+.chapter-dock > button[aria-current] {
+  background: #2f5940;
+  color: #fffbe7;
+  border-color: #8ca96d;
+}
+.chapter-dock .pixel-icon {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.chapter-dock strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  display: block;
+}
+.chapter-dock small {
+  font:
+    8px "Space Grotesk",
+    sans-serif;
+  letter-spacing: 1px;
+  opacity: 0.65;
+  display: block;
+  margin-bottom: 4px;
+}
+.chapter-check {
+  margin-left: auto;
+  font:
+    10px "Space Grotesk",
+    sans-serif;
+  opacity: 0.5;
+}
+.chapter-dock i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  background: #bad47e;
+  transition: width 0.2s;
+}
+.less-motion * {
+  animation: none !important;
+  transition: none !important;
+}
+@keyframes entryReveal {
+  from {
+    opacity: 0.4;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 1600px) {
+  .live-cv {
+    width: 480px;
+  }
+  .live-cv-body {
+    max-height: min(460px, calc(100dvh - 400px));
+  }
+  .live-cv h1 {
+    font-size: 35px;
+  }
+  .live-cv h2 {
+    font-size: 16px;
+  }
+  .entry-description,
+  .live-cv li {
+    font-size: 14px;
+  }
+  .entry-meta {
+    font-size: 12px;
+  }
+}
+@media (max-width: 1050px) {
+  .adventure-hud {
+    left: 20px;
+    right: 20px;
+  }
+  .live-cv {
+    left: 25px;
+    width: 380px;
+  }
+  .world-objective {
+    right: 30px;
+  }
+  .world-objective h2 {
+    font-size: 20px;
+  }
+  .world-objective p {
+    max-width: 200px;
+    line-height: 1.6;
+  }
+  .world-objective > .pixel-icon {
+    width: 33px;
+  }
+  .start-adventure {
+    right: 45px;
+  }
+  .world-finish {
+    right: 25px;
+    width: 290px;
+  }
+  .chapter-dock {
+    left: 20px;
+    right: 20px;
+  }
+  .chapter-dock > button {
+    padding: 12px 11px;
+    gap: 8px;
+  }
+  .chapter-dock .pixel-icon {
+    width: 25px;
+  }
+  .chapter-check {
+    display: none;
+  }
+  .exploration-controls {
+    left: 25px;
+    right: 25px;
+  }
+}
+@media (max-width: 800px) {
+  .adventure-hud {
+    top: max(14px, env(safe-area-inset-top));
+    left: 14px;
+    right: 14px;
+    gap: 7px;
+  }
+  .player-identity {
+    gap: 8px;
+    padding: 5px 9px 5px 5px;
+    border-radius: 9px;
+  }
+  .player-identity strong {
+    font-size: 12px;
+  }
+  .player-identity small {
+    font-size: 6px;
+    letter-spacing: 0.5px;
+  }
+  .avatar-portrait {
+    width: 33px;
+    height: 36px;
+  }
+  .avatar-portrait img {
+    width: 55px;
+    margin-left: -11px;
+  }
+  .adventure-score {
+    position: absolute;
+    top: 62px;
+    right: 2px;
+    padding: 6px 10px;
+    gap: 5px;
+    font-size: 8px;
+    background: #fffef0c9;
+  }
+  .adventure-score .score-separator {
+    margin: 0 3px;
+    height: 10px;
+  }
+  .hud-actions {
+    gap: 4px;
+  }
+  .hud-actions > button {
+    width: 32px;
+    height: 34px;
+    font-size: 18px;
+  }
+  .hud-actions .hud-resume {
+    padding: 0 8px;
+    margin: 0;
+    font-size: 9px;
+  }
+  .hud-actions .motion-toggle {
+    display: none;
+  }
+  .hud-actions svg {
+    width: 15px;
+    height: 15px;
+  }
+  .live-cv {
+    top: 112px;
+    left: 16px;
+    width: calc(100% - 32px);
+    max-width: none;
+    border-radius: 11px;
+  }
+  .live-cv-heading {
+    padding: 11px 15px;
+    font-size: 8px;
+    letter-spacing: 0.8px;
+  }
+  .live-label {
+    font-size: 7px;
+  }
+  .live-cv-body {
+    padding: 16px 18px;
+    max-height: clamp(90px, calc(100dvh - 480px), 290px);
+  }
+  .live-cv h1 {
+    font-size: 25px;
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+  }
+  .live-cv h2 {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  .entry-description {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+  .entry-meta {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+  .live-cv li {
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 7px 0;
+  }
+  .entry-tags {
+    margin-top: 12px;
+    gap: 5px;
+  }
+  .entry-tags span {
+    font-size: 9px;
+    padding: 4px 7px;
+  }
+  .entry-navigation {
+    padding: 7px 12px;
+  }
+  .entry-navigation .read-pause {
+    font-size: 10px;
+  }
+  .entry-navigation button {
+    height: 28px;
+    width: 30px;
+  }
+  .world-objective {
+    left: 18px;
+    right: auto;
+    top: 79px;
+    gap: 8px;
+  }
+  .world-objective > .pixel-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .world-objective h2 {
+    font-size: 12px;
+    letter-spacing: 0;
+    margin: 0;
+  }
+  .world-objective span,
+  .world-objective p {
+    display: none;
+  }
+  .start-adventure {
+    top: auto;
+    bottom: 237px;
+    right: 20px;
+    gap: 7px;
+  }
+  .start-adventure .primary-button {
+    min-height: 38px;
+    font-size: 10px;
+    padding: 8px 12px;
+    gap: 10px;
+  }
+  .start-adventure > span {
+    display: none;
+  }
+  .exploration-controls {
+    left: 16px;
+    right: 16px;
+    bottom: 98px;
+    align-items: flex-end;
+  }
+  .exploration-controls .keyboard-hints {
+    display: none;
+  }
+  .touch-pad {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    pointer-events: none;
+  }
+  .touch-pad > div {
+    display: flex;
+    gap: 7px;
+  }
+  .touch-pad button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #fff8;
+    border-bottom: 3px solid #879c6c;
+    border-radius: 10px;
+    background: #fff9e8e6;
+    font-size: 24px;
+    touch-action: none;
+    user-select: none;
+    pointer-events: auto;
+  }
+  .touch-pad > button {
+    width: 55px;
+  }
+  .exploration-options {
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    transform: translateX(-50%);
+    gap: 5px;
+  }
+  .exploration-options button {
+    height: 34px;
+    min-width: 30px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .exploration-options button:first-child {
+    font-size: 9px;
+  }
+  .exploration-options button:last-child {
+    display: none;
+  }
+  .chapter-dock {
+    left: 10px;
+    right: 10px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    gap: 5px;
+  }
+  .chapter-dock > button {
+    min-height: 64px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 2px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .chapter-dock .pixel-icon {
+    width: 23px;
+    height: 23px;
+  }
+  .chapter-dock small {
+    display: none;
+  }
+  .chapter-dock strong {
+    font-size: 9px;
+  }
+  .world-finish {
+    top: auto;
+    right: 16px;
+    bottom: 170px;
+    width: 240px;
+    padding: 14px;
+    z-index: 5;
+  }
+  .world-finish > .pixel-icon {
+    display: none;
+  }
+  .world-finish h2 {
+    font-size: 18px;
+    margin: 7px 0;
+  }
+  .world-finish p {
+    font-size: 10px;
+    margin: 7px 0;
+  }
+  .world-finish .eyebrow {
+    font-size: 7px;
+  }
+  .world-finish .primary-button {
+    min-height: 35px;
+    font-size: 10px;
+    margin-top: 3px;
+    padding: 7px 12px;
+  }
+  .entry-links a {
+    font-size: 11px;
+    padding: 9px;
+  }
+  .live-cv dt {
+    font-size: 12px;
+  }
+  .live-cv dd {
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .player-identity strong {
+    font-size: 10px;
+  }
+  .player-identity small {
+    font-size: 5px;
+  }
+  .hud-actions .hud-resume {
+    font-size: 8px;
+    padding: 0 6px;
+  }
+  .hud-actions > button {
+    width: 28px;
+  }
+  .live-cv-body {
+    max-height: clamp(80px, calc(100dvh - 480px), 290px);
+  }
+  .touch-pad button {
+    width: 40px;
+    height: 44px;
+  }
+  .exploration-options button:first-child {
+    font-size: 8px;
+    padding: 0 6px;
+  }
+}
+@media (max-height: 560px) and (min-width: 500px) {
+  .adventure-hud {
+    top: 10px;
+    left: 15px;
+    right: 15px;
+  }
+  .player-identity {
+    padding: 4px 10px 4px 4px;
+  }
+  .avatar-portrait {
+    height: 32px;
+    width: 32px;
+  }
+  .avatar-portrait img {
+    width: 51px;
+    margin-left: -9px;
+  }
+  .player-identity strong {
+    font-size: 12px;
+  }
+  .player-identity small {
+    font-size: 6px;
+  }
+  .hud-actions > button {
+    height: 32px;
+  }
+  .adventure-score {
+    position: static;
+    padding: 8px 12px;
+  }
+  .live-cv {
+    top: 68px;
+    right: 18px;
+    left: auto;
+    width: 350px;
+  }
+  .live-cv-heading {
+    padding: 9px 13px;
+  }
+  .live-cv-body {
+    max-height: calc(100dvh - 260px);
+    padding: 12px 16px;
+  }
+  .live-cv h1 {
+    font-size: 23px;
+  }
+  .live-cv h2 {
+    font-size: 12px;
+  }
+  .live-cv p,
+  .live-cv li {
+    font-size: 11px;
+  }
+  .entry-navigation {
+    padding: 5px 10px;
+  }
+  .world-objective {
+    left: 20px;
+    right: auto;
+    top: 80px;
+  }
+  .world-objective h2 {
+    font-size: 16px;
+  }
+  .world-objective p {
+    display: none;
+  }
+  .start-adventure {
+    left: 225px;
+    right: auto;
+    top: 110px;
+    bottom: auto;
+  }
+  .chapter-dock {
+    bottom: 9px;
+  }
+  .chapter-dock > button {
+    min-height: 48px;
+    padding: 8px;
+    flex-direction: row;
+  }
+  .chapter-dock strong {
+    font-size: 10px;
+  }
+  .chapter-dock small {
+    display: none;
+  }
+  .exploration-controls {
+    bottom: 69px;
+    left: 20px;
+    right: 20px;
+  }
+  .world-finish {
+    top: 135px;
+    left: 25px;
+    right: auto;
+    width: 280px;
+    padding: 15px;
+  }
+  .world-finish > .pixel-icon,
+  .world-finish p {
+    display: none;
+  }
+  .world-finish h2 {
+    font-size: 20px;
+  }
+  .touch-pad {
+    width: 210px;
+  }
+  .touch-pad button {
+    height: 38px;
+    width: 40px;
+  }
+  .exploration-options {
+    left: auto;
+    right: 0;
+    transform: none;
+    bottom: 0;
+  }
+}
+@media print {
+  .immersive-game {
+    display: none !important;
+  }
+}
+@media print {
+  html:has(.immersive-game),
+  body:has(.immersive-game) {
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+.retry-message {
+  position: absolute;
+  z-index: 6;
+  right: 65px;
+  top: 250px;
+  display: grid;
+  gap: 7px;
+  max-width: 330px;
+  padding: 18px 22px;
+  border: 1px solid #ffe9a0;
+  border-radius: 12px;
+  background: #fff8ddf2;
+  box-shadow: 0 10px 40px #172e3020;
+  color: #3e623f;
+  pointer-events: none;
+}
+.retry-message strong {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 21px;
+}
+.retry-message span {
+  font-size: 11px;
+  line-height: 1.6;
+}
+.retry-message.is-dead {
+  background: #fff0e9f5;
+  color: #874c3b;
+  border-color: #e3ae97;
+}
+.retry-count {
+  position: absolute;
+  top: 90px;
+  right: 36px;
+  font:
+    9px "Space Grotesk",
+    sans-serif;
+  letter-spacing: 1px;
+  color: #fff8e8;
+  background: #315741ba;
+  padding: 6px 9px;
+  border-radius: 5px;
+  pointer-events: none;
+}
+@media (max-width: 800px) {
+  .retry-message {
+    top: auto;
+    right: 15px;
+    bottom: 190px;
+    max-width: 245px;
+    padding: 12px 15px;
+  }
+  .retry-message strong {
+    font-size: 16px;
+  }
+  .retry-message span {
+    font-size: 10px;
+  }
+  .retry-count {
+    top: auto;
+    bottom: 157px;
+    right: 17px;
+    font-size: 8px;
+  }
+}
+@media (max-height: 560px) and (min-width: 500px) {
+  .retry-message {
+    top: 127px;
+    left: 25px;
+    right: auto;
+    bottom: auto;
+    max-width: 270px;
+    padding: 12px 15px;
+  }
+  .retry-count {
+    top: 57px;
+    right: 22px;
+    bottom: auto;
+  }
+}
+.immersive-game[data-scene="cavern"] .world-objective,
+.immersive-game[data-scene="castle"] .world-objective {
+  color: #f4eac9;
+}
+.immersive-game[data-scene="cavern"] .world-objective p,
+.immersive-game[data-scene="castle"] .world-objective p,
+.immersive-game[data-scene="cavern"] .start-adventure > span,
+.immersive-game[data-scene="castle"] .start-adventure > span {
+  color: #c1d5d6;
+}
+@media (min-width: 801px) and (min-height: 561px) {
+  .live-cv-body {
+    max-height: min(250px, calc(100dvh - 385px));
+  }
+}
+.combat-score {
+  color: #ae7841;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  margin-left: 7px;
+}
+.world-objective p {
+  max-width: 310px;
+  line-height: 1.65;
+}
+.chapter-arrival {
+  position: absolute;
+  z-index: 7;
+  right: 60px;
+  top: 245px;
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  gap: 17px;
+  padding: 26px;
+  background: #fffcedf5;
+  border: 1px solid #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px #182c3c26;
+  animation: entryReveal 0.3s ease-out;
+}
+.arrival-number {
+  font:
+    600 46px "Space Grotesk",
+    sans-serif;
+  color: #bccbac;
+  line-height: 1;
+  letter-spacing: -3px;
+}
+.chapter-arrival .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1px;
+}
+.chapter-arrival h2 {
+  font:
+    600 29px/1.1 "Space Grotesk",
+    sans-serif;
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+.chapter-arrival p {
+  font-size: 12px;
+  line-height: 1.75;
+  color: #586e53;
+  margin: 0 0 15px;
+}
+.chapter-arrival strong {
+  font-size: 11px;
+  color: #52713e;
+}
+.arrival-lesson {
+  display: block;
+  margin: 15px 0;
+  font-size: 11px;
+  line-height: 1.6;
+  padding-top: 12px;
+  border-top: 1px solid #d7dfc8;
+  color: #758268;
+}
+.chapter-arrival .primary-button {
+  min-height: 39px;
+  font-size: 11px;
+}
+.scene-passage {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: #183f35ee;
+  color: #fff6d9;
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  animation: entryReveal 0.2s ease-out;
+}
+.scene-passage > .pixel-icon {
+  width: 65px;
+  height: 65px;
+  margin-bottom: 12px;
+}
+.scene-passage > span {
+  font:
+    10px "Space Grotesk",
+    sans-serif;
+  letter-spacing: 3px;
+  color: #c1d898;
+}
+.scene-passage h2 {
+  font:
+    600 60px "Space Grotesk",
+    sans-serif;
+  letter-spacing: -2px;
+  margin: 0;
+}
+.scene-passage p {
+  font-size: 15px;
+  margin: 0;
+  text-align: center;
+}
+.final-celebration {
+  width: 370px;
+}
+.final-celebration h2 {
+  font-size: 29px;
+}
+.final-celebration .primary-button {
+  display: flex;
+  text-decoration: none;
+}
+.final-celebration .read-button {
+  display: block;
+  margin-top: 15px;
+  font-size: 11px;
+}
+.pulse-control {
+  background: #f5d99a !important;
+  color: #5e4930 !important;
+}
+@media (max-width: 1050px) {
+  .chapter-arrival {
+    right: 25px;
+    width: 370px;
+    padding: 20px;
+    gap: 12px;
+  }
+  .chapter-arrival h2 {
+    font-size: 25px;
+  }
+  .arrival-number {
+    font-size: 37px;
+  }
+  .chapter-arrival p {
+    font-size: 11px;
+  }
+}
+@media (max-width: 800px) {
+  .combat-score {
+    font-size: 8px;
+    margin-left: 4px;
+  }
+  .chapter-arrival {
+    top: auto;
+    right: 15px;
+    left: 15px;
+    bottom: 178px;
+    width: auto;
+    padding: 17px;
+    max-width: none;
+    gap: 12px;
+  }
+  .arrival-number {
+    font-size: 35px;
+  }
+  .chapter-arrival h2 {
+    font-size: 22px;
+    margin: 9px 0;
+  }
+  .chapter-arrival p {
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .chapter-arrival strong {
+    font-size: 10px;
+  }
+  .arrival-lesson {
+    font-size: 10px;
+    margin: 10px 0;
+    padding-top: 9px;
+  }
+  .chapter-arrival .primary-button {
+    min-height: 35px;
+    font-size: 10px;
+  }
+  .scene-passage h2 {
+    font-size: 44px;
+  }
+  .scene-passage p {
+    font-size: 12px;
+    max-width: 85%;
+  }
+  .touch-pad {
+    position: relative;
+  }
+  .touch-pad > .pulse-control {
+    position: absolute;
+    right: 64px;
+    width: 44px;
+    font-size: 27px;
+    bottom: 0;
+  }
+  .exploration-options {
+    bottom: 62px;
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  .final-celebration h2 {
+    font-size: 23px;
+  }
+  .world-finish.final-celebration {
+    width: calc(100% - 32px);
+    bottom: 185px;
+    padding: 20px;
+  }
+}
+@media (max-height: 560px) and (min-width: 500px) {
+  .chapter-arrival {
+    left: 20px;
+    right: auto;
+    top: 70px;
+    bottom: auto;
+    width: 420px;
+    padding: 14px;
+    max-height: calc(100dvh - 140px);
+    overflow: auto;
+  }
+  .chapter-arrival h2 {
+    font-size: 21px;
+  }
+  .chapter-arrival p {
+    font-size: 10px;
+  }
+  .arrival-lesson {
+    font-size: 10px;
+    margin: 8px 0;
+    padding-top: 7px;
+  }
+  .arrival-number {
+    font-size: 30px;
+  }
+  .exploration-options {
+    bottom: 0;
+  }
+  .touch-pad > .pulse-control {
+    right: 46px;
+  }
+  .touch-pad {
+    width: 260px;
+  }
+  .world-finish.final-celebration {
+    width: 420px;
+    left: 20px;
+    right: auto;
+    top: 70px;
+    bottom: 75px;
+    overflow: auto;
+  }
+}
+
+/* The CV belongs to the scenery; all gameplay is painted above it. */
+.fullscreen-world {
+  pointer-events: none;
+}
+.fullscreen-world .world-backdrop {
+  z-index: 0;
+}
+.fullscreen-world .world-action {
+  z-index: 2;
+  pointer-events: none;
+}
+.sky-cv {
+  z-index: 1;
+  top: 108px;
+  left: 40px;
+  right: auto;
+  width: min(800px, calc(100% - 380px));
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: #234939;
+  text-shadow: 0 1px 8px #f1fff0a6;
+}
+.sky-cv .live-cv-heading {
+  padding: 8px 0;
+  background: none;
+  border-bottom: 1px solid #426b4533;
+}
+.sky-cv .live-cv-body {
+  padding: 15px 6px 12px 0;
+  max-height: clamp(130px, calc(100dvh - 530px), 240px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+.sky-cv .live-cv-body > * {
+  break-inside: avoid;
+}
+.sky-cv h1 {
+  font-size: clamp(23px, 2.2vw, 32px);
+}
+.sky-cv h2,
+.sky-cv .entry-description,
+.sky-cv .entry-meta,
+.sky-cv .entry-note,
+.sky-cv dd,
+.sky-cv .live-label {
+  color: inherit;
+}
+.sky-cv .entry-navigation {
+  background: none;
+  border-top: 1px solid #426b4533;
+  padding: 6px 0;
+}
+.sky-cv .entry-navigation button {
+  background: #ffffef66;
+  border-color: #426b4533;
+  color: inherit;
+}
+.sky-cv .entry-tags span,
+.sky-cv .entry-links a {
+  background: #ffffef55;
+}
+.immersive-game:is([data-scene="cavern"], [data-scene="castle"]) .sky-cv {
+  color: #fff1d5;
+  text-shadow: 0 1px 8px #10162d;
+}
+.immersive-game:is([data-scene="cavern"], [data-scene="castle"])
+  .sky-cv
+  :is(.live-cv-heading, .entry-navigation) {
+  border-color: #fff1d544;
+}
+.immersive-game:is([data-scene="cavern"], [data-scene="castle"])
+  .sky-cv
+  :is(.entry-tags span, .entry-links a, .entry-navigation button) {
+  background: #18243999;
+  border-color: #fff1d544;
+}
+@media (max-width: 1200px) {
+  .sky-cv {
+    width: calc(100% - 80px);
+  }
+  .world-objective {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .sky-cv {
+    top: 110px;
+    left: 20px;
+    width: calc(100% - 40px);
+  }
+  .sky-cv .live-cv-body {
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-height: clamp(115px, calc(100dvh - 510px), 230px);
+    padding: 12px 4px 10px 0;
+  }
+  .sky-cv .live-cv-heading {
+    padding: 8px 0;
+  }
+  .sky-cv .entry-navigation {
+    padding: 5px 0;
+  }
+  .sky-cv .entry-navigation button {
+    height: 28px;
+  }
+}
+@media (max-height: 560px) and (min-width: 500px) {
+  .sky-cv {
+    top: 58px;
+    left: 24px;
+    width: calc(100% - 48px);
+  }
+  .sky-cv .live-cv-body {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-height: clamp(60px, calc(100dvh - 330px), 100px);
+    padding: 8px 4px 6px 0;
+  }
+  .sky-cv h1 {
+    font-size: 21px;
+  }
+  .sky-cv .live-cv-heading {
+    padding: 5px 0;
+  }
+  .sky-cv .entry-navigation {
+    padding: 3px 0;
+  }
+  .sky-cv .entry-navigation button {
+    height: 24px;
+  }
+  .touch-pad {
+    width: 310px;
+  }
+}

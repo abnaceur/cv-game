@@ -1,0 +1,706 @@
+/* Readable story objects settle in the scenery, behind the action canvas. */
+.live-cv.story-sky {
+  --story-scale: 1;
+  position: absolute;
+  z-index: 1;
+  top: 110px;
+  left: max(28px, calc((100vw - 1280px) / 2));
+  right: max(28px, calc((100vw - 1280px) / 2));
+  width: auto;
+  max-width: none;
+  overflow: visible;
+  color: #244735;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+.sky-chapter-label {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+.sky-chapter-label > :last-child {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.sky-story-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 36px;
+  align-items: start;
+}
+.cv-cloud {
+  position: relative;
+  margin-top: 22px;
+  padding: 28px 32px;
+  border-radius: 48px;
+  background: #fffdf3;
+  box-shadow:
+    0 8px 0 #b9d6c755,
+    0 18px 45px #32563d0b;
+  animation: cloud-arrival 800ms ease-out both;
+}
+.cv-cloud::before,
+.cv-cloud::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: #fffdf3;
+  width: 95px;
+  height: 65px;
+  top: -24px;
+  left: 40px;
+}
+.cv-cloud::after {
+  left: auto;
+  right: 45px;
+  width: 130px;
+  height: 75px;
+}
+.cloud-kicker {
+  display: block;
+  font-size: calc(15px * var(--story-scale));
+  line-height: 1.4;
+  color: #57745a;
+  margin-bottom: 12px;
+}
+.story-sky .cv-cloud h1 {
+  font-size: calc(clamp(28px, 2.6vw, 38px) * var(--story-scale));
+  line-height: 1.12;
+  letter-spacing: -1px;
+  margin: 0 0 14px;
+}
+.cv-cloud > p {
+  font-size: calc(18px * var(--story-scale));
+  line-height: 1.45;
+  margin: 0;
+  font-weight: 500;
+}
+.leaf-branch {
+  min-width: 0;
+}
+.cv-leaf {
+  position: relative;
+  padding: 25px 34px 30px;
+  border: 1px solid #b7c885;
+  border-radius: 16px 80px 16px 80px;
+  background: linear-gradient(140deg, #f4f5c8, #e2edb7);
+  box-shadow: 0 8px 0 #70904c1a;
+  transform-origin: 50% 0;
+  animation: leaf-arrival 1100ms cubic-bezier(0.16, 0.75, 0.3, 1) both;
+}
+.cv-leaf::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: -12px;
+  width: 28px;
+  height: 18px;
+  border-top: 3px solid #739955;
+  transform: rotate(-40deg);
+}
+.leaf-kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  color: #59783d;
+  margin-bottom: 12px;
+}
+.leaf-kicker > span {
+  font-size: 28px;
+  line-height: 1;
+}
+.leaf-copy {
+  max-height: 195px;
+  min-height: 90px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #72944f transparent;
+}
+.story-sky .leaf-copy h2 {
+  font:
+    600 calc(28px * var(--story-scale))/1.2 "Space Grotesk",
+    sans-serif;
+  color: #30482d;
+  margin: 0 0 12px;
+}
+.leaf-copy p,
+.leaf-copy a {
+  font-size: calc(21px * var(--story-scale));
+  line-height: 1.5;
+  margin: 0;
+  color: #2d462f;
+}
+.leaf-copy a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.leaf-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding-top: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.leaf-pagination button,
+.sky-story-navigation button {
+  min-width: 44px;
+  min-height: 40px;
+  border: 1px solid #5a785944;
+  border-radius: 18px;
+  background: #fffdf3de;
+  color: #305238;
+  padding: 7px 16px;
+  font-size: 15px;
+}
+.leaf-pagination button {
+  font-size: 20px;
+}
+.story-sky button:disabled {
+  opacity: 0.4;
+}
+.sky-story-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.sky-foliage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+.sky-foliage i {
+  position: absolute;
+  top: -30px;
+  width: 18px;
+  height: 30px;
+  border-radius: 1px 20px;
+  background: #96b7648c;
+  animation: foliage-fall 13s linear infinite;
+}
+.sky-foliage i:nth-child(1) {
+  left: 4%;
+  animation-delay: -3s;
+}
+.sky-foliage i:nth-child(2) {
+  left: 45%;
+  animation-delay: -9s;
+  background: #d9b16480;
+}
+.sky-foliage i:nth-child(3) {
+  left: 65%;
+  animation-delay: -5s;
+}
+.sky-foliage i:nth-child(4) {
+  left: 96%;
+  animation-delay: -11s;
+}
+@keyframes cloud-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes leaf-arrival {
+  0% {
+    opacity: 0;
+    transform: translate(35px, -100px) rotate(-9deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-6px, 4px) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+}
+@keyframes foliage-fall {
+  to {
+    transform: translate(-50px, 460px) rotate(240deg);
+  }
+}
+.story-sky.is-reading *,
+.less-motion .story-sky * {
+  animation-play-state: paused;
+}
+.less-motion .cv-cloud,
+.less-motion .cv-leaf {
+  animation: none;
+}
+.less-motion .sky-foliage {
+  display: none;
+}
+.immersive-game:is([data-scene="castle"], [data-scene="cavern"])
+  :is(.sky-chapter-label, .leaf-pagination) {
+  color: #fff1d4;
+}
+.immersive-game .world-objective {
+  display: none;
+}
+.pipe-prompt,
+.castle-entry-message {
+  position: absolute;
+  z-index: 4;
+  bottom: 185px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 22px;
+  border: 2px solid #7a9953;
+  border-radius: 15px;
+  background: #fff5ce;
+  color: #315637;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+.castle-entry-message {
+  bottom: auto;
+  top: 140px;
+  width: min(650px, 90%);
+  font-size: 26px;
+}
+.immersive-game[data-large-text="true"] .story-sky {
+  --story-scale: 1.2;
+}
+.immersive-game .player-identity strong {
+  font-size: 17px;
+}
+.immersive-game .hud-resume {
+  font-size: 14px;
+}
+.immersive-game .chapter-dock strong {
+  font-size: 16px;
+}
+.immersive-game .chapter-dock small {
+  font-size: 11px;
+}
+.immersive-game .keyboard-hints {
+  font-size: 13px;
+}
+.immersive-game .exploration-options button:first-child {
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  .live-cv.story-sky {
+    top: 117px;
+    left: 18px;
+    right: 18px;
+  }
+  .sky-chapter-label {
+    font-size: 11px;
+    padding: 0 5px 9px;
+  }
+  .sky-chapter-label > :last-child {
+    display: none;
+  }
+  .sky-story-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .cv-cloud {
+    padding: 16px 22px;
+    border-radius: 30px;
+    margin-top: 12px;
+    max-height: 145px;
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .cv-cloud::before,
+  .cv-cloud::after {
+    display: none;
+  }
+  .cloud-kicker {
+    font-size: calc(13px * var(--story-scale));
+    margin-bottom: 5px;
+  }
+  .story-sky .cv-cloud h1 {
+    font-size: calc(25px * var(--story-scale));
+    margin-bottom: 7px;
+  }
+  .cv-cloud > p {
+    font-size: calc(16px * var(--story-scale));
+    line-height: 1.35;
+  }
+  .cv-leaf {
+    border-radius: 12px 45px 12px 45px;
+    padding: 14px 22px 20px;
+  }
+  .leaf-kicker {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+  .leaf-copy {
+    min-height: 55px;
+    max-height: 115px;
+  }
+  .leaf-copy p,
+  .leaf-copy a {
+    font-size: calc(18px * var(--story-scale));
+    line-height: 1.4;
+  }
+  .story-sky .leaf-copy h2 {
+    font-size: calc(25px * var(--story-scale));
+  }
+  .leaf-pagination {
+    padding-top: 6px;
+    font-size: 11px;
+  }
+  .leaf-pagination button {
+    min-height: 34px;
+  }
+  .sky-story-navigation {
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .sky-story-navigation button {
+    padding: 7px 9px;
+    min-height: 36px;
+    font-size: 12px;
+  }
+  .immersive-game .player-identity {
+    max-width: 165px;
+    gap: 7px;
+  }
+  .immersive-game .player-identity strong {
+    font-size: 13px;
+  }
+  .immersive-game .player-identity small {
+    display: none;
+  }
+  .immersive-game .hud-resume {
+    font-size: 12px;
+  }
+  .immersive-game .chapter-dock strong {
+    font-size: 12px;
+  }
+  .immersive-game .hud-actions {
+    gap: 4px;
+  }
+  .immersive-game .hud-actions > button {
+    width: 34px;
+  }
+  .immersive-game .hud-actions .hud-resume {
+    width: auto;
+    padding: 0 8px;
+  }
+  .pipe-prompt {
+    width: max-content;
+    max-width: 90%;
+    bottom: 205px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 400px) {
+  .hud-actions .fullscreen-toggle {
+    display: none;
+  }
+}
+@media (max-height: 740px) and (max-width: 649px) {
+  .live-cv.story-sky {
+    top: 108px;
+  }
+  .cv-cloud {
+    max-height: 108px;
+    padding: 10px 18px;
+    margin-top: 4px;
+  }
+  .leaf-copy {
+    max-height: 72px;
+  }
+  .sky-story-layout {
+    gap: 8px;
+  }
+  .sky-story-navigation {
+    margin-top: 3px;
+  }
+}
+@media (max-height: 560px) and (min-width: 500px) {
+  .live-cv.story-sky {
+    top: 62px;
+    left: 22px;
+    right: 22px;
+  }
+  .sky-chapter-label {
+    font-size: 11px;
+    padding-bottom: 6px;
+  }
+  .sky-story-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .cv-cloud {
+    max-height: 105px;
+    overflow: auto;
+    margin-top: 5px;
+    padding: 10px 20px;
+    border-radius: 25px;
+  }
+  .cv-cloud::before,
+  .cv-cloud::after {
+    display: none;
+  }
+  .cloud-kicker {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .story-sky .cv-cloud h1 {
+    font-size: calc(22px * var(--story-scale));
+    margin-bottom: 6px;
+  }
+  .cv-cloud > p {
+    font-size: calc(16px * var(--story-scale));
+  }
+  .cv-leaf {
+    padding: 10px 22px;
+    border-radius: 10px 38px;
+  }
+  .leaf-kicker {
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+  .leaf-copy {
+    min-height: 32px;
+    max-height: 54px;
+  }
+  .leaf-copy p,
+  .leaf-copy a {
+    font-size: calc(17px * var(--story-scale));
+  }
+  .story-sky .leaf-copy h2 {
+    font-size: calc(23px * var(--story-scale));
+    margin-bottom: 4px;
+  }
+  .leaf-pagination {
+    padding-top: 3px;
+    font-size: 10px;
+  }
+  .leaf-pagination button {
+    min-height: 28px;
+    height: 28px;
+    padding: 1px 12px;
+  }
+  .sky-story-navigation {
+    position: absolute;
+    left: 0;
+    top: 135px;
+    gap: 5px;
+  }
+  .sky-story-navigation button {
+    min-height: 28px;
+    font-size: 12px;
+    padding: 4px 9px;
+  }
+  .pipe-prompt {
+    bottom: 120px;
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-cloud,
+  .cv-leaf,
+  .sky-foliage i {
+    animation: none;
+  }
+  .sky-foliage {
+    display: none;
+  }
+}
+.story-sky.is-reading .cv-cloud,
+.story-sky.is-reading .cv-leaf {
+  animation: none;
+}
+@media (max-height: 740px) and (max-width: 649px) {
+  .live-cv.story-sky {
+    max-height: calc(100dvh - 410px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #68834f #ffffff33;
+    padding: 0 2px 12px;
+  }
+  .story-sky .sky-chapter-label {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fffdf3f2;
+    padding: 7px;
+    border-radius: 8px;
+  }
+  .story-sky .sky-chapter-label::after {
+    content: attr(data-scroll-hint);
+    margin-left: auto;
+    font-size: 11px;
+  }
+}
+@media (max-height: 560px) and (min-width: 500px) {
+  .live-cv.story-sky {
+    left: 18px;
+    right: auto;
+    width: calc(44% - 32px);
+    max-height: calc(100dvh - 190px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #68834f #ffffff33;
+    padding: 0 2px 12px;
+  }
+  .sky-story-layout {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .sky-chapter-label {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 6px;
+    border-radius: 8px;
+    background: #fffdf3f2;
+    color: #315238 !important;
+  }
+  .sky-chapter-label > :last-child {
+    display: none;
+  }
+  .sky-chapter-label::after {
+    content: attr(data-scroll-hint);
+    font-size: 11px;
+    margin-left: auto;
+  }
+  .cv-cloud {
+    max-height: none;
+    margin-top: 0;
+  }
+  .cv-leaf {
+    padding: 14px 20px;
+  }
+  .leaf-copy {
+    max-height: 140px;
+  }
+  .sky-story-navigation {
+    position: static;
+    flex-wrap: wrap;
+  }
+  .sky-story-navigation button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 801px) and (min-height: 561px) {
+  .world-finish.final-celebration {
+    left: 45px;
+    right: auto;
+    top: 150px;
+    bottom: auto;
+    width: 470px;
+    background: #fffdf3;
+  }
+}
+@media (pointer: coarse) and (min-width: 801px) {
+  .immersive-game .keyboard-hints {
+    display: none;
+  }
+  .immersive-game .touch-pad {
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    width: 310px;
+    pointer-events: none;
+  }
+  .touch-pad > div {
+    display: flex;
+    gap: 7px;
+  }
+  .touch-pad button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 40px;
+    border: 1px solid #fff8;
+    border-bottom: 3px solid #879c6c;
+    border-radius: 10px;
+    background: #fff9e8ee;
+    font-size: 24px;
+    touch-action: none;
+    user-select: none;
+    pointer-events: auto;
+  }
+  .touch-pad > .pulse-control {
+    position: absolute;
+    right: 50px;
+    bottom: 0;
+    background: #f6d579;
+  }
+}
+.adventure-hud .game-cv-language {
+  pointer-events: auto;
+  min-height: 40px;
+  border: 1px solid #fff8;
+  border-radius: 8px;
+  padding: 0 8px;
+  background: #fffdf3;
+  color: #315238;
+  font:
+    600 14px "DM Sans",
+    sans-serif;
+}
+.cv-summary p {
+  white-space: pre-line;
+}
+.primary-skills {
+  margin-bottom: 24px;
+}
+@media (max-width: 800px) {
+  .adventure-hud .game-cv-language {
+    min-height: 34px;
+    width: 48px;
+    padding: 0 3px;
+    font-size: 12px;
+  }
+  .immersive-game .player-identity {
+    max-width: 130px;
+  }
+  .immersive-game .player-identity strong {
+    font-size: 12px;
+  }
+}
+/* Scene transitions should composite cheaply while assets stay warm. */
+.scene-passage {
+  backdrop-filter: none;
+  background: #183f35;
+}
+.immersive-game[data-scene="languages"]
+  :is(.sky-chapter-label, .leaf-pagination) {
+  color: #fff1d4;
+}
+.vault-directions {
+  align-self: center;
+  padding: 8px 14px;
+  color: #fff1d4;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  .vault-directions {
+    font-size: 14px;
+  }
+}

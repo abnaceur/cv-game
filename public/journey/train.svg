@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 330">
+  <defs><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#173f58"/><stop offset="1" stop-color="#071c2c"/></linearGradient><linearGradient id="gold"><stop stop-color="#d8ff72"/><stop offset="1" stop-color="#79bd34"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-opacity=".25"/></filter></defs>
+  <g filter="url(#s)" stroke="#06141e" stroke-width="8" stroke-linejoin="round">
+    <path fill="url(#body)" d="M42 115h105V55h56v60h93l40 57v88H42z"/><path fill="#0b293d" d="M315 99h303v161H315zM636 99h330v161H636z"/>
+    <path fill="#123b52" d="M342 124h249v60H342zM663 124h276v60H663z"/><path fill="#bde7f4" stroke-width="5" d="M357 137h52v34h-52zM425 137h52v34h-52zM493 137h52v34h-52zM678 137h52v34h-52zM746 137h52v34h-52zM814 137h52v34h-52zM882 137h42v34h-42z"/>
+    <path fill="url(#gold)" d="M37 206h940v48H37z"/><path fill="#102d40" d="M111 78h103v38H111z"/><path fill="#102d40" d="M76 20h88v38H76z"/>
+    <circle class="wheel" fill="#0b1720" cx="154" cy="271" r="46"/><circle class="wheel" fill="#d8ff72" stroke-width="5" cx="154" cy="271" r="19"/><circle class="wheel" fill="#0b1720" cx="392" cy="271" r="42"/><circle class="wheel" fill="#d8ff72" stroke-width="5" cx="392" cy="271" r="17"/><circle class="wheel" fill="#0b1720" cx="554" cy="271" r="42"/><circle class="wheel" fill="#d8ff72" stroke-width="5" cx="554" cy="271" r="17"/><circle class="wheel" fill="#0b1720" cx="720" cy="271" r="42"/><circle class="wheel" fill="#d8ff72" stroke-width="5" cx="720" cy="271" r="17"/><circle class="wheel" fill="#0b1720" cx="887" cy="271" r="42"/><circle class="wheel" fill="#d8ff72" stroke-width="5" cx="887" cy="271" r="17"/>
+  </g>
+  <g fill="#9de8ff" opacity=".9"><circle cx="119" cy="13" r="17"/><circle cx="91" cy="0" r="24"/><circle cx="55" cy="-8" r="31"/></g>
+</svg>
