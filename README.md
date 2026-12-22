@@ -1,29 +1,39 @@
-# CV Game · Abdeljalil Naceur
+# CV Game
 
-My career as a side-scrolling platform game with five worlds and four languages.
+Explore Abdeljalil Naceur’s résumé as a side-scrolling platform game. Each of the five worlds tells one part of the story, from the first profile screen to the contact castle.
 
 <p align="center">
   <img src="docs/portfolio/cv-game.webp" width="552" alt="A cream handheld console showing a tiny platformer, with three gold coins in the air.">
 </p>
 
-Walk through my career, jump between platforms or use the world selector to go directly to a section. Each of the five levels pairs a landscape with a different part of my résumé.
+[Watch the 23-second playthrough](docs/portfolio/cv-game.mp4) · [English captions](docs/portfolio/cv-game.vtt) · [Controls](#play) · [Run locally](#run)
 
-The recording visits the profile hills, the experience level, the skills platforms and the education world. The game also includes a contact area and supports English, French, Arabic and Chinese.
+## Two ways to explore
 
-`React` · `Vite` · `Canvas 2D` · `Pixel art`
+Run and jump through the five connected landscapes, or choose a world directly. The game and the text résumé share a language setting, so you can switch between playing and reading in English, French, Arabic or Chinese.
 
-[Watch the demo · 0:23](docs/portfolio/cv-game.mp4) · [Controls](#play) · [English captions](docs/portfolio/cv-game.vtt)
-
-## Project notes
-
-A fullscreen Mario-inspired interactive CV, built with React, Vite, and a lightweight Canvas 2D platformer. Abdeljalil’s existing custom character uses idle, walking, and jumping assets. Explore five distinct pixel-art scenes: green hills (Profile), code caverns (Experience), sky platforms (Skills), desert ruins (Education), and a castle (Contact). Each has its own terrain, background, blocks, and enemy patrols. The original CV data in `src/data/resume.js` remains the source of truth.
+| World | What you find |
+| --- | --- |
+| Green hills | A personal introduction |
+| Code caverns | Work history and experience |
+| Sky platforms | Skills and tools |
+| Desert ruins | Education |
+| Castle | Contact details |
 
 ## Run
 
+Use a current Node.js LTS release with npm. From the repository root, run
+
 ```sh
-npm install
+npm ci
 npm run dev
 ```
+
+Open the local URL printed by Vite. Choose a language and start the adventure. Keyboard and on-screen controls are available.
+
+## How it works
+
+React manages navigation and the reading view. [GameCanvas](src/game/GameCanvas.jsx) renders the platformer using Canvas 2D. [World configuration](src/game/worldConfig.js) defines the scenes, and [the résumé data](src/data/resume.js) supplies their content. The [Kenney Pixel Platformer license](public/vendor/kenney-pixel-platformer/LICENSE.md) covers the bundled tile set.
 
 ## Play
 
